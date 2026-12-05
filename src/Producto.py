@@ -8,7 +8,7 @@ class Producto:
         self.existencia = existencia
 
     def mostrar_informacion(self):
-        print("Código:", self.codigo)
+        print("Código:", self.codigo
         print("Nombre:", self.nombre)
         print("Precio: $", self.precio)
         print("Existencia disponible:", self.existencia)
