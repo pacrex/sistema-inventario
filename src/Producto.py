@@ -11,8 +11,7 @@ class Producto:
         print("Código:", self.codigo)
         print("Nombre:", self.nombre)
         print("Precio: $", self.precio)
-        print("Unidades en inventario:", self.existencia)
-
+        print("Existencia disponible:", self.existencia)
 
 if __name__ == "__main__":
     producto = Producto("P001", "Teclado USB", 350.0, 25)
