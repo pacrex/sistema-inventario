@@ -1,0 +1,34 @@
+name: Despliegue del Sistema de Inventario
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version a desplegar (por ejemplo v1.0.2)'
+        required: true
+        default: 'v1.0.2'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar artefacto liberado
+        uses: robinraju/release-downloader@v1
+        with:
+          repository: ${{ github.repository }}
+          tag: ${{ inputs.version }}
+          fileName: sistema-inventario-${{ inputs.version }}.zip
+
+      - name: Preparar directorio
+        run: |
+          mkdir -p despliegue
+          unzip sistema-inventario-${{ inputs.version }}.zip -d despliegue
+
+      - name: Verificar archivos
+        run: ls -R despliegue
+
+      - name: Ejecutar el sistema desplegado
+        run: python3 despliegue/src/Producto.py
+
+        
