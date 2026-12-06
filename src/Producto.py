@@ -5,7 +5,7 @@ class Producto:
         self.codigo = codigo
         self.nombre = nombre
         self.precio = precio
-        self.existencia = existencia
+        self.existencia = 0
 
     def mostrar_informacion(self):
         print("Código:", self.codigo)
