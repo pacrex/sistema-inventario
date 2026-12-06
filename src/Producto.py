@@ -12,7 +12,10 @@ class Producto:
         print("Nombre:", self.nombre)
         print("Precio: $", self.precio)
         print("Existencia disponible:", self.existencia)
-
+        
 if __name__ == "__main__":
+    with open("config.txt", encoding="utf-8") as archivo:
+        moneda = archivo.read().strip()
     producto = Producto("P001", "Teclado USB", 350.0, 25)
     producto.mostrar_informacion()
+    print("Moneda:", moneda)
